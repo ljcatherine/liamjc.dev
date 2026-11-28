@@ -2,7 +2,7 @@
   "launcher": {
     "version": "1.1.0",
     "file": "VIctory-Launcher-1.1.0-windows-x64.zip",
-    "sha256": "5ebbf2f050f463c551c3362e8de72de54e868f2cc8cbf8e9b394224282741dc2",
+    "sha256": "d52ab742c9c9f5c0b93fbbff9c6e5c32a10d86754a89a94881ff378a1bae451d",
     "notes": "Graphics profiles, a frame-time log, verified cache backups, self-update and a Builder button."
   }
 }
