@@ -104,6 +104,26 @@
         <ul class="stack"><li>Rust</li><li>egui</li><li>Windows</li><li>Linux</li><li>Hardware</li></ul>
       </article>
 
+      <article class="card featured reveal">
+        <div class="card-head">
+          <h3>VIctory Launcher</h3>
+          <div class="badges">
+            <span class="badge">1.0.0</span>
+            <span class="badge">Windows x64</span>
+            <a class="badge link" href="https://victorylauncher.liamjc.dev/#download">Download ↗</a>
+            <a class="badge live" href="https://victorylauncher.liamjc.dev">victorylauncher.liamjc.dev ↗</a>
+          </div>
+        </div>
+        <p>A native Windows launcher for VIctory-NVIDIA, written in Rust. It starts the game, warms the shader cache ahead of play, and installs upstream releases only after checking their SHA-256, keeping a backup of the previous executable and your own icon. VIctory Builder, its companion, compiles the reviewed upstream release from pinned, audited source and installs it with rollback.</p>
+        <ol class="parts" aria-label="What VIctory Launcher does">
+          <li><b>Play</b><span>Pick your VIctory install once; normal launches reuse the existing shader and graphics pipeline cache</span></li>
+          <li><b>Preload</b><span>Shader and pipeline warm-up without opening the game, with the current stage, progress totals and live output</span></li>
+          <li><b>Update</b><span>Checks the latest stable upstream release, verifies the download against its SHA-256 and backs up the previous executable</span></li>
+          <li><b>Personal icon</b><span>Embeds your own ICO into each release the launcher installs</span></li>
+        </ol>
+        <ul class="stack"><li>Rust</li><li>Win32</li><li>PowerShell</li><li>Windows</li><li>SHA-256</li></ul>
+      </article>
+
       <div class="cards">
         <article class="card reveal">
           <div class="card-head"><h3>liamjc.dev</h3><a class="badge link" href="https://github.com/ljcatherine/liamjc.dev" rel="noopener">GitHub ↗</a></div>
