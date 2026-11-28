@@ -1,8 +1,8 @@
 {
   "launcher": {
-    "version": "1.1.0",
-    "file": "VIctory-Launcher-1.1.0-windows-x64.zip",
-    "sha256": "d52ab742c9c9f5c0b93fbbff9c6e5c32a10d86754a89a94881ff378a1bae451d",
-    "notes": "Graphics profiles, a frame-time log, verified cache backups, self-update and a Builder button."
+    "version": "1.2.0",
+    "file": "VIctory-Launcher-1.2.0-windows-x64.zip",
+    "sha256": "272b846111e2dc3268c78a86001a80c10f3185e193fcbc3cbb270decc5509dc5",
+    "notes": "A frame-time log that works with every VIctory build, an RTX 3070 profile without Streamline's proxy swap chain, and a THIN-off test in Custom."
   }
 }
