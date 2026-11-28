@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VIctory Launcher · play, preload shaders and update VIctory on Windows</title>
+  <meta name="description" content="VIctory Launcher is a native Windows launcher for VIctory-NVIDIA, written in Rust: start the game, warm the shader cache ahead of play, and install SHA-256 verified releases while keeping your own icon.">
+  <meta name="theme-color" content="#0e0818">
+  <meta property="og:title" content="VIctory Launcher · play, preload shaders and update VIctory on Windows">
+  <meta property="og:description" content="A native Windows launcher for VIctory-NVIDIA. Play, warm the shader cache, and install verified releases.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <div class="dusk" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="VIctory Launcher, back to top">
+      <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="bg" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#442468"/><stop offset="1" stop-color="#170f27"/></linearGradient><linearGradient id="rb" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ffb882"/><stop offset="1" stop-color="#e640a4"/></linearGradient></defs><circle cx="128" cy="128" r="116" fill="url(#bg)" stroke="#c461b3" stroke-width="5"/><path d="M56 78H89L127 157L167 78H201L127 210Z" fill="url(#rb)"/></svg>
+      VIctory Launcher
+    </a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#preload">Shader cache</a>
+      <a href="#updates">Updates</a>
+      <a href="#how">How it works</a>
+      <a class="nav-cta" href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A launcher for VIctory-NVIDIA</p>
+        <h1>Play.<br><span class="grad">Preload. Update.</span></h1>
+        <p class="lede">A native Windows launcher written in Rust. Start the game, warm the shader cache before you play, and install verified VIctory releases while keeping your personal icon.</p>
+        <p class="pill"><span class="dot"></span>Version 1.0.0 · Windows 10 and 11, x64</p>
+        <div class="cta">
+          <a class="btn primary" href="#download">Download</a>
+          <a class="btn" href="https://github.com/ljcatherine/VIctory-Launcher" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="lw">
+          <div class="lw-bar"><svg class="ribbon-ico" viewBox="0 0 256 256"><path d="M56 78H89L127 157L167 78H201L127 210Z"/></svg>VIctory Launcher</div>
+          <div class="lw-body">
+            <div class="lw-path"><b>Install</b> victory.exe · beside game_scarlett_master.exe</div>
+            <div class="lw-btns"><span class="play">Play</span><span>Preload shaders</span><span>Install release</span></div>
+            <div class="lw-prog">
+              <div class="lw-stage"><em>Scanning shaders</em><em>Warming pipelines</em><em>Building startup library</em><em>Preload complete</em></div>
+              <div class="lw-track"><i></i></div>
+            </div>
+          </div>
+          <div class="lw-foot"><span>native Win32</span><span>SHA-256 verified</span><span>settings stay local</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="tools reveal">
+      <p class="eyebrow">What it does</p>
+      <h2>Four jobs, one small window.</h2>
+      <div class="tool-grid">
+        <article class="glass"><span class="chip">Play</span><h3>Choose your install once</h3><p>Point the launcher at your VIctory installation a single time. Normal launches reuse the shader and graphics pipeline cache that is already there.</p></article>
+        <article class="glass"><span class="chip">Preload</span><h3>Warm shaders before you play</h3><p>Preloading runs without opening the game. The launcher shows the current stage, progress totals when they are available, and the live output.</p></article>
+        <article class="glass"><span class="chip">Update</span><h3>Verified upstream releases</h3><p>It checks the latest stable upstream GitHub release, verifies the download against its SHA-256 digest, and keeps a backup of your previous executable.</p></article>
+        <article class="glass"><span class="chip">Personal icon</span><h3>Your own ICO, kept across updates</h3><p>Pick a local Windows ICO and the launcher embeds it into the next VIctory release it installs. The launcher itself ships with its own original icon.</p></article>
+      </div>
+    </section>
+
+    <section id="preload" class="split reveal">
+      <div class="split-copy">
+        <p class="eyebrow">Shader cache</p>
+        <h2>Warm it once.<br>Play without the stutter.</h2>
+        <p>Preload shaders runs separately from the game. The progress bar moves through shader scanning, pipeline warming and startup library creation, and Preload complete means the process exited successfully.</p>
+        <ul class="ticks">
+          <li>An interrupted preload resumes and reuses finished cache entries</li>
+          <li>Normal Play launches pick up the cache automatically</li>
+          <li>Runs without opening the game</li>
+        </ul>
+      </div>
+      <figure class="term" aria-label="The stages a preload moves through">
+        <div class="term-bar">Preload shaders · stages</div>
+        <ol class="term-lines">
+          <li class="dim">› scanning shaders</li>
+          <li class="dim">› warming recorded pipelines</li>
+          <li class="dim">› creating the startup library</li>
+          <li class="fix">✓ Preload complete · the process exited successfully</li>
+        </ol>
+      </figure>
+    </section>
+
+    <section id="updates" class="safety reveal">
+      <p class="eyebrow">Safe by default</p>
+      <h2>Careful about what it installs.</h2>
+      <div class="safety-grid">
+        <div><b>Verified downloads</b><p>The helper checks the upstream download against its SHA-256 digest before anything is installed.</p></div>
+        <div><b>A way back</b><p>The previous binary is saved as victory.previous-*.exe beside victory.exe. To roll back, close VIctory and restore the backup you want.</p></div>
+        <div><b>Your icon stays</b><p>The icon you chose is embedded into each launcher-managed release, so an update doesn't reset it.</p></div>
+        <div><b>Settings stay local</b><p>Everything the launcher remembers lives in %LOCALAPPDATA%\VIctory Launcher on your PC.</p></div>
+      </div>
+    </section>
+
+    <section id="how" class="how reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Choose, preload, play, update.</h2>
+      <ol class="steps four">
+        <li><span>01</span><b>Choose</b><p>Click Choose install and select victory.exe. Placed beside both executables, it is detected for you.</p></li>
+        <li><span>02</span><b>Preload</b><p>Warm the shader cache ahead of play, with live progress.</p></li>
+        <li><span>03</span><b>Play</b><p>Start the game with the cache already built.</p></li>
+        <li><span>04</span><b>Update</b><p>After gameplay or preloading finishes, use Install release to verify and install the latest.</p></li>
+      </ol>
+      <p class="note">The launcher checks the latest stable upstream release when it opens with a configured installation. It uses native Windows libraries, and Windows PowerShell for release checks and installation.</p>
+    </section>
+
+    <section id="download" class="download reveal">
+      <p class="eyebrow">Download · version 1.0.0</p>
+      <h2>Get VIctory Launcher.</h2>
+      <p class="sub">Windows 10 and 11, 64-bit. VIctory itself, the game files and GPU runtime DLLs are separate; get <code>victory.exe</code> from <a href="https://github.com/trustno1-coder/VIctory-NVIDIA/releases" rel="noopener">VIctory-NVIDIA Releases</a> and place it beside your <code>game_scarlett_master.exe</code>.</p>
+      <div class="dl-grid">
+        <a class="glass dl rec" href="https://github.com/ljcatherine/VIctory-Launcher/releases/download/v1.0.0/VIctory-Launcher-1.0.0-windows-x64.zip" rel="noopener"><span class="chip">Recommended</span><b>Windows x64</b><p>The launcher and its documentation.</p><code>VIctory-Launcher-1.0.0-windows-x64.zip · 330 KB</code></a>
+        <a class="glass dl" href="https://github.com/ljcatherine/VIctory-Launcher/releases/download/v1.0.0/VIctory-Launcher-1.0.0-source.zip" rel="noopener"><span class="chip">Build it yourself</span><b>Source</b><p>Rust source, build script and icon tools.</p><code>VIctory-Launcher-1.0.0-source.zip · 56 KB</code></a>
+        <a class="glass dl" href="https://github.com/ljcatherine/VIctory-Launcher/releases/download/v1.0.0/VIctory-Launcher-1.0.0-SHA256SUMS.txt" rel="noopener"><span class="chip">Verify</span><b>SHA-256</b><p>Check your download against these sums.</p><code>VIctory-Launcher-1.0.0-SHA256SUMS.txt</code></a>
+      </div>
+      <p class="note">The launcher is unsigned, so Windows may show a publisher warning the first time you run it. Checksums for this release:</p>
+      <div class="sums" aria-label="SHA-256 checksums">
+        <code>6084286efb3ce13037e9d1f83ab9b0f05bce63469baf352f1d3f6dc309b1f189  VIctory-Launcher-1.0.0-windows-x64.zip</code>
+        <code>03925aa210c440eaa521eba8d71d9619859e1cdee6ff48cfd1a50799128e2f89  VIctory-Launcher-1.0.0-source.zip</code>
+      </div>
+    </section>
+
+    <section class="oss reveal">
+      <div>
+        <p class="eyebrow">Independent</p>
+        <h2>Made to sit beside VIctory.</h2>
+        <p>VIctory Launcher is an independent launcher for <a href="https://github.com/trustno1-coder/VIctory-NVIDIA" rel="noopener">VIctory-NVIDIA</a> and is not affiliated with it. The launcher source doesn't depend on the upstream executable.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/ljcatherine/VIctory-Launcher" rel="noopener">ljcatherine/VIctory-Launcher on GitHub</a>
+          <a class="btn" href="https://github.com/ljcatherine/VIctory-Launcher/releases" rel="noopener">All releases</a>
+        </div>
+      </div>
+      <ul class="stack"><li>Rust</li><li>Win32</li><li>PowerShell</li><li>SHA-256</li><li>ICO</li></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>VIctory Launcher · made by <a href="https://liamjc.dev">Liam</a></span>
+    <span><a href="https://github.com/ljcatherine/VIctory-Launcher" rel="noopener">GitHub</a> · <a href="https://flash.liamjc.dev">Flash</a> · <a href="https://nexus.liamjc.dev">Nexus</a></span>
+  </footer>
+</body>
+</html>
