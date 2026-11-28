@@ -28,6 +28,7 @@
       <a href="#preload">Shader cache</a>
       <a href="#updates">Updates</a>
       <a href="#how">How it works</a>
+      <a href="#builder">Builder</a>
       <a class="nav-cta" href="#download">Download</a>
     </nav>
   </header>
@@ -41,7 +42,7 @@
         <p class="pill"><span class="dot"></span>Version 1.0.0 · Windows 10 and 11, x64</p>
         <div class="cta">
           <a class="btn primary" href="#download">Download</a>
-          <a class="btn" href="https://github.com/ljcatherine/VIctory-Launcher" rel="noopener">View on GitHub</a>
+          <a class="btn" href="#builder">Build it yourself</a>
         </div>
       </div>
 
@@ -117,19 +118,45 @@
       <p class="note">The launcher checks the latest stable upstream release when it opens with a configured installation. It uses native Windows libraries, and Windows PowerShell for release checks and installation.</p>
     </section>
 
+    <section id="builder" class="split flip reveal">
+      <div class="split-copy">
+        <p class="eyebrow">VIctory Builder · new</p>
+        <h2>Build VIctory yourself.<br>Install it safely.</h2>
+        <p>VIctory Builder compiles the reviewed VIctory-NVIDIA release from source and installs it into your game folder with one button. Before it builds anything, it checks the source and every locked crate, and it keeps a verified way back.</p>
+        <ul class="ticks">
+          <li>Pinned to one reviewed upstream tag and commit, with locked crates</li>
+          <li>cargo-audit, cargo-deny, a reviewed build-script inventory and a CycloneDX SBOM</li>
+          <li>SHA-256 checked install with backup, rollback, repair and uninstall</li>
+          <li>Stock upstream by default; the shader preload optimisation is opt-in and experimental</li>
+        </ul>
+      </div>
+      <figure class="term" aria-label="The stages a VIctory Builder run moves through">
+        <div class="term-bar">VIctory Builder · Build &amp; Install</div>
+        <ol class="term-lines">
+          <li class="dim">1 › verify upstream identity and review pin</li>
+          <li class="dim">2 › detect and prepare build dependencies</li>
+          <li class="dim">3 › fetch the pinned source and locked crates</li>
+          <li class="dim">4 › audit dependencies, verify scripts, write SBOM</li>
+          <li class="dim">5 › compile the release build with Cargo offline</li>
+          <li class="dim">6 › verify the staged executable, back up the install</li>
+          <li class="fix">7 ✓ install the verified executable</li>
+        </ol>
+      </figure>
+    </section>
+
     <section id="download" class="download reveal">
-      <p class="eyebrow">Download · version 1.0.0</p>
+      <p class="eyebrow">Download · Windows x64</p>
       <h2>Get VIctory Launcher.</h2>
       <p class="sub">Windows 10 and 11, 64-bit. VIctory itself, the game files and GPU runtime DLLs are separate; get <code>victory.exe</code> from <a href="https://github.com/trustno1-coder/VIctory-NVIDIA/releases" rel="noopener">VIctory-NVIDIA Releases</a> and place it beside your <code>game_scarlett_master.exe</code>.</p>
       <div class="dl-grid">
-        <a class="glass dl rec" href="https://github.com/ljcatherine/VIctory-Launcher/releases/download/v1.0.0/VIctory-Launcher-1.0.0-windows-x64.zip" rel="noopener"><span class="chip">Recommended</span><b>Windows x64</b><p>The launcher and its documentation.</p><code>VIctory-Launcher-1.0.0-windows-x64.zip · 330 KB</code></a>
-        <a class="glass dl" href="https://github.com/ljcatherine/VIctory-Launcher/releases/download/v1.0.0/VIctory-Launcher-1.0.0-source.zip" rel="noopener"><span class="chip">Build it yourself</span><b>Source</b><p>Rust source, build script and icon tools.</p><code>VIctory-Launcher-1.0.0-source.zip · 56 KB</code></a>
-        <a class="glass dl" href="https://github.com/ljcatherine/VIctory-Launcher/releases/download/v1.0.0/VIctory-Launcher-1.0.0-SHA256SUMS.txt" rel="noopener"><span class="chip">Verify</span><b>SHA-256</b><p>Check your download against these sums.</p><code>VIctory-Launcher-1.0.0-SHA256SUMS.txt</code></a>
+        <a class="glass dl rec" href="/downloads/VIctory-Launcher-1.0.0-windows-x64.zip"><span class="chip">Recommended</span><b>Launcher</b><p>Play, preload shaders and install verified releases.</p><code>VIctory-Launcher-1.0.0-windows-x64.zip · 330 KB</code></a>
+        <a class="glass dl" href="/downloads/VIctory-Builder-1.0.0-windows-x64.zip"><span class="chip">Optional</span><b>Builder</b><p>Build VIctory from reviewed source and install it.</p><code>VIctory-Builder-1.0.0-windows-x64.zip · 205 KB</code></a>
+        <a class="glass dl" href="/downloads/SHA256SUMS.txt"><span class="chip">Verify</span><b>SHA-256</b><p>Check your downloads against these sums.</p><code>SHA256SUMS.txt</code></a>
       </div>
-      <p class="note">The launcher is unsigned, so Windows may show a publisher warning the first time you run it. Checksums for this release:</p>
+      <p class="note">Both are unsigned, so Windows may show a publisher warning the first time you run them. Checksums:</p>
       <div class="sums" aria-label="SHA-256 checksums">
         <code>6084286efb3ce13037e9d1f83ab9b0f05bce63469baf352f1d3f6dc309b1f189  VIctory-Launcher-1.0.0-windows-x64.zip</code>
-        <code>03925aa210c440eaa521eba8d71d9619859e1cdee6ff48cfd1a50799128e2f89  VIctory-Launcher-1.0.0-source.zip</code>
+        <code>e81442d3ebde0e70eb9f7cbd9ff9b47d831cdca566071ea8c10cf4a876cc5f0a  VIctory-Builder-1.0.0-windows-x64.zip</code>
       </div>
     </section>
 
@@ -137,19 +164,19 @@
       <div>
         <p class="eyebrow">Independent</p>
         <h2>Made to sit beside VIctory.</h2>
-        <p>VIctory Launcher is an independent launcher for <a href="https://github.com/trustno1-coder/VIctory-NVIDIA" rel="noopener">VIctory-NVIDIA</a> and is not affiliated with it. The launcher source doesn't depend on the upstream executable.</p>
+        <p>VIctory Launcher and VIctory Builder are independent tools for <a href="https://github.com/trustno1-coder/VIctory-NVIDIA" rel="noopener">VIctory-NVIDIA</a>, the NVIDIA fork of the original VIctory by Marvisak. They aren't affiliated with or endorsed by either project.</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/ljcatherine/VIctory-Launcher" rel="noopener">ljcatherine/VIctory-Launcher on GitHub</a>
-          <a class="btn" href="https://github.com/ljcatherine/VIctory-Launcher/releases" rel="noopener">All releases</a>
+          <a class="btn primary" href="#download">Download</a>
+          <a class="btn" href="https://github.com/trustno1-coder/VIctory-NVIDIA/releases" rel="noopener">VIctory-NVIDIA releases</a>
         </div>
       </div>
-      <ul class="stack"><li>Rust</li><li>Win32</li><li>PowerShell</li><li>SHA-256</li><li>ICO</li></ul>
+      <ul class="stack"><li>Rust</li><li>Win32</li><li>PowerShell</li><li>SHA-256</li><li>CycloneDX</li></ul>
     </section>
   </main>
 
   <footer class="foot">
     <span>VIctory Launcher · made by <a href="https://liamjc.dev">Liam</a></span>
-    <span><a href="https://github.com/ljcatherine/VIctory-Launcher" rel="noopener">GitHub</a> · <a href="https://flash.liamjc.dev">Flash</a> · <a href="https://nexus.liamjc.dev">Nexus</a></span>
+    <span><a href="https://flash.liamjc.dev">Flash</a> · <a href="https://nexus.liamjc.dev">Nexus</a></span>
   </footer>
 </body>
 </html>
