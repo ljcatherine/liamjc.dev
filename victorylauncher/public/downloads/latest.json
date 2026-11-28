@@ -1,8 +1,8 @@
 {
   "launcher": {
-    "version": "1.2.0",
-    "file": "VIctory-Launcher-1.2.0-windows-x64.zip",
-    "sha256": "272b846111e2dc3268c78a86001a80c10f3185e193fcbc3cbb270decc5509dc5",
-    "notes": "A frame-time log that works with every VIctory build, an RTX 3070 profile without Streamline's proxy swap chain, and a THIN-off test in Custom."
+    "version": "1.2.1",
+    "file": "VIctory-Launcher-1.2.1-windows-x64.zip",
+    "sha256": "6a47266127efb3239810a2ebd0f1da78165a2490367684bfad7f308c4d3cb5c9",
+    "notes": "VIctory default is now the recommended profile, after a measured comparison; the slower RTX 3070 profile is removed."
   }
 }

@@ -1,2 +1,2 @@
-272b846111e2dc3268c78a86001a80c10f3185e193fcbc3cbb270decc5509dc5  VIctory-Launcher-1.2.0-windows-x64.zip
+6a47266127efb3239810a2ebd0f1da78165a2490367684bfad7f308c4d3cb5c9  VIctory-Launcher-1.2.1-windows-x64.zip
 e81442d3ebde0e70eb9f7cbd9ff9b47d831cdca566071ea8c10cf4a876cc5f0a  VIctory-Builder-1.0.0-windows-x64.zip
