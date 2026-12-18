@@ -253,12 +253,13 @@ a.badge:hover { border-color: var(--accent); }
     linear-gradient(180deg, #1d1418, var(--panel-hi)); }
 .card.gin h3 {
   font-style: italic; font-weight: 900; letter-spacing: -.01em;
-  background: linear-gradient(90deg, #ffffff 0%, #ffd0e0 50%, #ffb38a 100%);
+  background: linear-gradient(120deg, #ff2e93 0%, #ff7a3d 55%, #b45cff 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* Italic glyphs lean past the text box; pad it so the clipped gradient covers the whole "n". */
+  display: inline-block; padding: 0 .14em 0 .02em; margin: 0 -.14em 0 -.02em;
 }
 .card.gin .badge { border-color: #ff4f8140; }
 .card.gin .badge.live { color: #ff9fc0; }
-.card.gin .badge.live::before { background: #ff7a3d; }
 .card.gin .stack li { border-color: #ff4f812e; background: #170f12; }
 
 /* Palm trees fill the card's right-hand panel, behind the tags: faint white fill, Gin gradient outline that flows on hover. */
