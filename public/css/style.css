@@ -261,6 +261,11 @@ a.badge:hover { border-color: var(--accent); }
 .card.gin .badge { border-color: #ff4f8140; }
 .card.gin .badge.live { color: #ff9fc0; }
 .card.gin .stack li { border-color: #ff4f812e; background: #170f12; }
+/* Fork link takes the card's colours: tinted glass over the glow, gradient-stroked icon. */
+.card.gin .fork { z-index: 1; border-color: #ff4f8140; background: linear-gradient(135deg, #ff2e931a, #9a3cff14), #170f12b3; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.card.gin .fork svg { stroke: url(#fork-g); }
+.card.gin .fork circle { fill: #1d1418; }
+.card.gin .fork:hover { border-color: #ff4f81a0; background: linear-gradient(135deg, #ff2e932e, #9a3cff24), #170f12cc; box-shadow: 0 0 18px #ff2e9333; }
 
 /* Palm trees fill the card's right-hand panel, behind the tags: faint white fill, Gin gradient outline that flows on hover. */
 .card.gin { position: relative; isolation: isolate; }
