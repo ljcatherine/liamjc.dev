@@ -281,3 +281,23 @@ a.badge:hover { border-color: var(--accent); }
 @keyframes palm-flow { 0%, 100% { stop-color: #ed5ab0; } 33% { stop-color: #ff8a6a; } 66% { stop-color: #ffc46b; } }
 @media (prefers-reduced-motion: reduce) { .palms stop { animation: none; } }
 @media (max-width: 1040px) { .palms { display: none; } }
+
+/* Veyra card: obsidian and indigo from veyra.liamjc.dev, with the logo's two blades, which meet on hover. */
+.card.veyra {
+  isolation: isolate; overflow: hidden; border-color: #818cf83d;
+  background: radial-gradient(560px 260px at 100% 0%, #818cf824, transparent 70%), linear-gradient(180deg, #121826, #0f141f);
+}
+.card.veyra:hover { border-color: #818cf885; background: radial-gradient(560px 260px at 100% 0%, #818cf833, transparent 70%), linear-gradient(180deg, #141b2b, #111724); }
+.card.veyra h3 { color: #b4bbff; letter-spacing: -.02em; }
+.card.veyra > p { max-width: 54ch; color: #a3abc2; }
+.card.veyra .badge { border-color: #818cf840; background: #0b0f17d9; }
+.card.veyra .parts { background: #252e45; border-color: #252e45; }
+.card.veyra .parts li { background: #0f1420; align-content: start; }
+.card.veyra .stack li { border-color: #818cf82e; background: #0b0f17; }
+.card.veyra .fork { border-color: #818cf840; background: #0b0f17; color: #b4bbff; }
+.card.veyra .fork circle { fill: #0b0f17; }
+.blades { position: absolute; right: 84px; top: 100px; width: 140px; z-index: -1; fill: #818cf81f; stroke: #818cf88c; stroke-width: 1.2; overflow: visible; }
+.blades path { transition: transform .6s cubic-bezier(.2,.8,.2,1); transform: translate(-7px, -4px); }
+.blades path + path { transform: translate(7px, -4px); }
+.card.veyra:hover .blades path { transform: none; }
+@media (max-width: 1040px) { .blades { display: none; } }
