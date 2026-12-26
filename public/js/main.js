@@ -45,3 +45,14 @@ if (motionOn) {
     coord.textContent = `x ${String(x).padStart(4, '0')}  y ${String(y).padStart(4, '0')}`;
   });
 }
+
+// The Veyra card follows Veyra's newest release. Without an answer it keeps what the page says.
+fetch('https://veyra.liamjc.dev/release.json')
+  .then((answer) => (answer.ok ? answer.json() : Promise.reject(new Error(answer.status))))
+  .then((release) => {
+    for (const el of document.querySelectorAll('[data-veyra]')) {
+      const value = String(release[el.dataset.veyra] ?? '');
+      if (/^\d+(\.\d+)*$/.test(value)) el.textContent = value;
+    }
+  })
+  .catch(() => {});

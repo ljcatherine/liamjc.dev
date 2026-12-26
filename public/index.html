@@ -80,18 +80,19 @@
         <div class="card-head">
           <h3>Veyra</h3>
           <div class="badges">
-            <span class="badge">1.0.0</span>
+            <span class="badge" data-veyra="version">1.1.0</span>
             <span class="badge">Open source</span>
             <a class="badge link" href="https://github.com/ljcatherine/veyra" rel="noopener">GitHub ↗</a>
             <span class="badge">PS5, Windows &amp; Linux</span>
             <a class="badge live" href="https://veyra.liamjc.dev">veyra.liamjc.dev ↗</a>
+            <a class="badge link" href="https://veyra.liamjc.dev/setup">Setup ↗</a>
           </div>
         </div>
-        <p>A standalone AI engine that runs language models larger than the memory they get. A 16.3 GiB, 35B model writes up to 68 tokens per second on a PS5 that lends it 12 GiB.</p>
+        <p>A standalone AI engine that runs language models larger than the memory they get. A 16.3 GiB, 35B model writes up to <span data-veyra="best">69</span> tokens per second on a PS5 that lends it 12 GiB, and reads half a million tokens to the end.</p>
         <ol class="parts" aria-label="What Veyra does">
           <li><b>Engine</b><span>Keeps the experts a model uses most in memory and reads the others from the drive while the GPU works</span></li>
           <li><b>Drafts</b><span>Guesses the next tokens and checks them in one step, without changing the text</span></li>
-          <li><b>PS5 app</b><span>Chat, models and live speed on the TV, with the first picture in about 0.2&nbsp;s</span></li>
+          <li><b>PS5</b><span>Chat, models and live speed on the TV, or Veyra Engine: no screen, worked from a computer</span></li>
           <li><b>Claude Code</b><span>One command opens it on your console's model; OpenAI and Anthropic APIs for everything else</span></li>
         </ol>
         <ul class="stack"><li>C</li><li>C++</li><li>Vulkan</li><li>PS5</li><li>Local AI</li></ul>
